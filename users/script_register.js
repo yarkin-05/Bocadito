@@ -38,13 +38,13 @@ form.addEventListener('submit', async (event) => {
 			body: JSON.stringify({
 				nombre: form.name.value.trim(),
 				correo: form.email.value.trim(),
-				contraseña: form.password.value
+				password: form.password.value
 			})
 		});
 
 		const data = await response.json().catch(() => ({}));
 		if (!response.ok) {
-			throw new Error(response.status === 400 ? 'Ese correo ya está registrado.' : (data.mensaje || 'No se pudo crear la cuenta.'));
+			throw new Error(data.message || 'No se pudo crear la cuenta.');
 		}
 
 		status.textContent = 'Cuenta creada. Ya puedes iniciar sesión.';

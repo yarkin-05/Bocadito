@@ -8,3 +8,4 @@ node_modules/
 
 # Archivos de registro
 *.log
+!.env.example

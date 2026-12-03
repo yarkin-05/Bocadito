@@ -1,18 +1,25 @@
 {
-  "name": "backend",
+  "name": "bocadito-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API REST de Bocadito (Node.js + Express + MongoDB Atlas + JWT)",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "keywords": [],
-  "author": "",
+  "author": "Jacqueline, Alía y Diana",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "cors": "^2.8.5",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.2",
     "mongoose": "^9.13.0"
   }
 }

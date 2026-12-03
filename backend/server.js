@@ -1,41 +1,30 @@
-
-const express = require('express');
-const mongoose = require('mongoose');
+// Punto de entrada: carga variables de entorno, conecta a MongoDB Atlas y levanta el servidor.
 require('dotenv').config();
+const mongoose = require('mongoose');
 
-const app = express();
-const recipesRouter = require('./routes/recipes');
+const REQUIRED_ENV = ['MONGO_URI', 'JWT_SECRET'];
+const missing = REQUIRED_ENV.filter((name) => !process.env[name]);
+if (missing.length) {
+    console.error(`Faltan variables de entorno: ${missing.join(', ')}. Revisa backend/.env (usa .env.example como guía).`);
+    process.exit(1);
+}
 
-app.use(express.json());
-
-// Rutas de recetas
-app.use('/recipes', recipesRouter);
-
-// Ruta no encontrada
-app.use((req, res) => {
-    res.status(404).json({message: 'Ruta no encontrada.'});
-});
-
-// Manejo de errores
-app.use((err, req, res, next) => {
-    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
-        return res.status(400).json({message: 'JSON inválido.'});
-    }
-
-    console.error(err);
-    res.status(500).json({message: 'Error interno del servidor.'});
-});
-
-// Conexión a MongoDB e inicio del servidor
+const app = require('./app');
 const port = process.env.PORT || 3000;
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log('Conectado a MongoDB');
         app.listen(port, () => {
-            console.log(`Bocado en http://localhost:${port}`);
+            console.log(`Bocadito escuchando en el puerto ${port}`);
         });
     })
     .catch((err) => {
-        console.log('Error al conectar con MongoDB:', err.message);
+        console.error('Error al conectar con MongoDB:', err.message);
+        process.exit(1);
     });
+
+// Evita que un error no controlado tire el proceso sin dejar rastro
+process.on('unhandledRejection', (reason) => {
+    console.error('Promesa rechazada sin manejar:', reason);
+});

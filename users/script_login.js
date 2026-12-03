@@ -27,20 +27,22 @@ form.addEventListener('submit', async (event) => {
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({
 				correo: form.email.value.trim(),
-				contraseña: form.password.value
+				password: form.password.value
 			})
 		});
 
 		const data = await response.json().catch(() => ({}));
 		if (!response.ok) {
-			throw new Error(response.status === 401 ? 'Correo o contraseña incorrectos.' : (data.mensaje || 'No se pudo iniciar sesión.'));
+			throw new Error(response.status === 401 ? 'Correo o contraseña incorrectos.' : (data.message || 'No se pudo iniciar sesión.'));
 		}
 
-		const token = data.token || data.jwt || data.access_token;
-		if (token) {
-			localStorage.setItem('bocadito_token', token);
-		}
+		localStorage.setItem('bocadito_token', data.token);
+		localStorage.setItem('bocadito_user', JSON.stringify(data.user));
 		status.textContent = 'Sesión iniciada. Bienvenida a tu cocina.';
+		// Regresa a la página que pidió el login (solo rutas internas)
+		const next = new URLSearchParams(window.location.search).get('next');
+		const destination = next && next.startsWith('/') && !next.startsWith('//') ? next : '/perfil.html';
+		window.setTimeout(() => { window.location.href = destination; }, 800);
 	} catch (error) {
 		status.textContent = error.message || 'No se pudo conectar con el servidor.';
 	} finally {

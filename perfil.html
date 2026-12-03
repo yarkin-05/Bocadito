@@ -26,16 +26,17 @@
           <img src="/public/assets/profile-280c1.svg" alt="" width="20" height="20" />
           <span>Alacena · <b class="pantry-total">8</b></span>
         </a>
-        <a class="avatar" href="#profile-summary" aria-label="Ir a los datos del perfil">LC</a>
+        <a class="avatar" href="#profile-summary" aria-label="Ir a los datos del perfil">·</a>
       </div>
     </header>
 
     <main>
       <section class="profile-summary" id="profile-summary" aria-labelledby="profile-name">
-        <div class="personal-avatar" id="profile-initial">A</div>
+        <div class="personal-avatar" id="profile-initial">·</div>
         <div class="profile-copy">
           <p>MI PEQUEÑA COCINA</p>
-          <h1 id="profile-name">Aly :3</h1>
+          <h1 id="profile-name">Cargando…</h1>
+          <small id="profile-email"></small>
           <span id="profile-bio"
             >Cocinera de todos los días · Me gusta lo sencillo y de temporada</span
           >
@@ -51,7 +52,7 @@
           <img src="/public/assets/profile-058fb.svg" alt="" width="20" height="20" />
           Alacena <span class="pantry-total">8</span>
         </a>
-        <a href="/index.html#recetas">Mis favoritas · 12</a>
+        <a href="/index.html#recetas">Recetario</a>
         <a href="#mis-recetas">Mis recetas</a>
         <a href="#etiquetas-section">Etiquetas</a>
       </nav>
@@ -82,8 +83,12 @@
                   id="ingredient-name"
                   name="ingredient"
                   placeholder="Buscar ingrediente…"
+                  list="ingredient-catalog"
+                  maxlength="60"
+                  autocomplete="off"
                   required
                 />
+                <datalist id="ingredient-catalog"></datalist>
                 <img src="/public/assets/profile-80ec2.svg" alt="" width="17" height="17" />
               </span>
             </label>
@@ -197,6 +202,7 @@
           <span id="my-recipes-count" aria-live="polite"></span>
         </div>
         <div class="my-recipes-grid" id="my-recipes-grid"></div>
+        <nav class="pagination" id="my-recipes-pagination" aria-label="Paginación de mis recetas" hidden></nav>
         <div class="recipe-detail-panel" id="recipe-detail-panel" hidden></div>
       </section>
       <section class="pantry-content" id="etiquetas-section" aria-labelledby="tags-title">
@@ -212,7 +218,7 @@
             <label>
               <span>Nombre de la etiqueta</span>
               <span class="field-control">
-                <input id="tag-name-input" placeholder="Ej. Cenas, Sin gluten..." required />
+                <input id="tag-name-input" placeholder="Ej. Cenas, Sin gluten..." maxlength="40" required />
               </span>
             </label>
             <button class="add-ingredient" type="submit">＋ Crear etiqueta</button>
@@ -235,7 +241,7 @@
           <button class="dialog-close" id="close-recipe-dialog" type="button" aria-label="Cerrar">×</button>
         </div>
         <label>Nombre de la receta
-          <input id="recipe-title-input" maxlength="90" placeholder="Ej. Pasta cremosa con tomate" required>
+          <input id="recipe-title-input" minlength="3" maxlength="100" placeholder="Ej. Pasta cremosa con tomate" required>
         </label>
         <div class="recipe-form-row">
           <label>Tiempo (minutos)
@@ -246,21 +252,20 @@
           </label>
         </div>
         <label>Descripción
-          <textarea id="recipe-description-input" rows="2" maxlength="240" placeholder="Cuéntanos un poquito sobre tu receta…" required></textarea>
+          <textarea id="recipe-description-input" rows="2" maxlength="500" placeholder="Cuéntanos un poquito sobre tu receta…" required></textarea>
         </label>
-        <label>Etiqueta principal
-          <select id="recipe-tag-input" style="width:100%; padding:12px; border:1px solid var(--profile-line); border-radius:10px; background:var(--profile-white); color:var(--ink);" required>
-            <option value="">Selecciona una categoría</option>
-            <option value="rapida">Rápidas</option>
-            <option value="vegetariana">Vegetarianas</option>
-            <option value="desayuno">Desayunos</option>
-            <option value="dulce">Dulces</option>
-            <option value="sin-horno">Sin horno</option>
+        <label>Etiqueta
+          <select id="recipe-tag-input" style="width:100%; padding:12px; border:1px solid var(--profile-line); border-radius:10px; background:var(--profile-white); color:var(--ink);">
+            <option value="">Sin etiqueta</option>
           </select>
+          <small class="recipe-field-help">Crea más etiquetas en la sección «Gestión de Etiquetas».</small>
+        </label>
+        <label>Imagen (URL, opcional)
+          <input id="recipe-image-input" type="url" maxlength="500" placeholder="https://… o déjalo vacío para usar la imagen por defecto">
         </label>
         <label>Ingredientes
           <textarea id="recipe-ingredients-input" rows="5" placeholder="200 g de pasta&#10;2 tomates&#10;1 cucharada de aceite" required></textarea>
-          <small class="recipe-field-help">Escribe un ingrediente por línea e incluye la cantidad.</small>
+          <small class="recipe-field-help">Un ingrediente por línea: cantidad, unidad y nombre. Ej. «200 g de pasta», «2 dientes de ajo», «3 huevos».</small>
         </label>
         <label>Preparación
           <textarea id="recipe-steps-input" rows="5" placeholder="1. Prepara los ingredientes…&#10;2. Cocina y mezcla…" required></textarea>
@@ -278,13 +283,7 @@
     </footer>
 
     <dialog id="profile-dialog" class="profile-dialog">
-      <label>Contraseña actual
-        <input id="current-password" type="password" placeholder="••••••••" />
-      </label>
-      <label>Nueva contraseña
-        <input id="new-password" type="password" placeholder="Déjalo en blanco si no deseas cambiarla" />
-      </label>
-      <form id="profile-form" method="dialog">
+      <form id="profile-form" method="dialog" novalidate>
         <div class="dialog-heading">
           <div>
             <small>MI PEQUEÑA COCINA</small>
@@ -292,11 +291,17 @@
           </div>
           <button class="dialog-close" value="cancel" aria-label="Cerrar">×</button>
         </div>
-        <label>Nombre <input id="profile-name-input" value="Aly :3" required /></label>
+        <label>Nombre <input id="profile-name-input" minlength="2" maxlength="60" required /></label>
         <label
           >Descripción
           <textarea id="profile-bio-input" rows="3">
 Cocinera de todos los días · Me gusta lo sencillo y de temporada</textarea>
+        </label>
+        <label>Contraseña actual
+          <input id="current-password" type="password" autocomplete="current-password" placeholder="Solo si quieres cambiarla" />
+        </label>
+        <label>Nueva contraseña
+          <input id="new-password" type="password" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres" />
         </label>
         <div class="dialog-actions">
           <button class="secondary-button" value="cancel">Cancelar</button>

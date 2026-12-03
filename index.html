@@ -17,7 +17,7 @@
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
         <a class="active" href="#recetario">Recetario</a>
-        <a href="#recetas">Mis recetas</a>
+        <a href="perfil.html#mis-recetas">Mis recetas</a>
         <a href="perfil.html">Mi perfil</a>
       </nav>
       <div class="account">
@@ -39,7 +39,7 @@
 
         <div class="hero-copy">
           <p class="eyebrow">BUENOS INGREDIENTES. BUENOS RATOS.</p>
-          <h1 id="hero-title">¿Qué se cocina<br />hoy, Aly?</h1>
+          <h1 id="hero-title">¿Qué se cocina<br />hoy<span id="hero-name"></span>?</h1>
           <p>Un recetario para tus antojos y para lo que ya tienes en casa.</p>
         </div>
         <p class="hero-note script">de tu alacena a tu mesa ♡</p>
@@ -81,79 +81,37 @@
             Más filtros
           </button>
         </div>
-        <div class="filter-row" role="group" aria-label="Categorías">
-          <button class="filter active" data-filter="all" type="button">Todas</button>
-          <button class="filter" data-filter="rapida" type="button">Rápidas</button>
-          <button class="filter" data-filter="vegetariana" type="button">Vegetarianas</button>
-          <button class="filter" data-filter="desayuno" type="button">Desayunos</button>
-          <button class="filter" data-filter="dulce" type="button">Dulces</button>
-          <button class="filter" data-filter="sin-horno" type="button">Sin horno</button>
-          <label class="pantry-check">
-            <input id="pantry-only" type="checkbox" />
-            <span class="check-art" aria-hidden="true">
-              <img src="public/assets/84d8a.svg" alt="" width="17" height="17" />
-              <i>✓</i>
-            </span>
-            <span>Solo recetas con lo que tengo</span>
-          </label>
+        <div class="filter-row" id="filter-row" role="group" aria-label="Filtrar por ingredientes y etiquetas">
+          <button class="filter active" data-clear="true" type="button">Todas</button>
+          <span class="filter-label">Cargando ingredientes…</span>
         </div>
       </section>
 
       <section class="catalog" id="recetas" aria-labelledby="catalog-title">
         <div class="results-heading">
           <h2 id="catalog-title">
-            <span id="result-count">6</span> recetas para ti <b>✦</b><i>♡</i>
+            <span id="result-count">0</span> recetas para ti <b>✦</b><i>♡</i>
           </h2>
           <label
             >Ordenar:
-            <select aria-label="Ordenar recetas">
-              <option>Recomendadas</option>
-              <option>Más rápidas</option>
-              <option>Menos ingredientes</option>
+            <select id="recipe-sort" aria-label="Ordenar recetas">
+              <option value="recientes">Más nuevas</option>
+              <option value="rapidas">Más rápidas</option>
+              <option value="nombre">Nombre A–Z</option>
             </select>
           </label>
         </div>
 
-        <article
-          class="featured recipe-item"
-          data-name="Pasta con tomate y albahaca"
-          data-tags="rapida vegetariana"
-          data-pantry="false"
-        >
-          <div class="featured-image">
-            <img src="public/assets/22c57.png" alt="Un plato de pasta con tomate y albahaca" />
-            <span class="badge pink">EL CLÁSICO DE CASA</span>
-            <button
-              class="favorite light"
-              type="button"
-              aria-label="Guardar Pasta con tomate y albahaca"
-            >
-              ♡
-            </button>
-            <span class="almost">✦ Casi lista</span>
-          </div>
-          <div class="featured-info">
-            <img class="info-blob blob-a" src="public/assets/d0b26.svg" alt="" />
-            <img class="info-blob blob-b" src="public/assets/35bce.svg" alt="" />
-            <img class="info-blob blob-c" src="public/assets/12327.svg" alt="" />
-            <p class="script kicker">receta de la semana ♡</p>
-            <h3>Pasta con tomate<br />y albahaca</h3>
-            <p class="meta">
-              <img src="public/assets/89b63.svg" alt="" />25 min&nbsp; · &nbsp;Fácil&nbsp; · &nbsp;2
-              porciones
-            </p>
-            <div class="match">
-              <strong><img src="public/assets/144ce.svg" alt="" />6 de 8 ingredientes</strong>
-              <span>Te faltan albahaca y pimienta</span>
-            </div>
-            <a class="primary-button" href="receta.html">Ver receta →</a>
-          </div>
-        </article>
+        <div id="recipe-list" class="recipe-grid api-recipe-grid" aria-live="polite">
+          <p class="loading-state">Cargando recetas…</p>
+        </div>
 
         <div id="empty-state" class="empty-state" hidden>
           <h3>No encontramos esa receta</h3>
           <p>Prueba con otro nombre o cambia los filtros.</p>
         </div>
+
+        <nav id="pagination" class="pagination" aria-label="Paginación de recetas" hidden></nav>
 
         <aside class="quote-strip">
           <span>✦</span><span>♡</span>
@@ -162,137 +120,9 @@
           ><span>♡</span><span>✦</span>
         </aside>
 
-        <div class="inspiration-row">
-          <aside class="pantry-card">
-            <h3><img src="public/assets/efae4.svg" alt="" />Tu alacena inspira. <em>♡</em></h3>
-            <p>Tienes 8 ingredientes. Te mostramos cuánto te falta para cada receta.</p>
-            <div class="ingredient-preview">
-              <img src="public/assets/51a7f.png" alt="Tomates" />
-              <img src="public/assets/1e866.png" alt="Huevos" />
-              <span>+6</span>
-            </div>
-            <p>Tomate · 600 g &nbsp;·&nbsp; Huevos · 6 unidades &nbsp;·&nbsp; Pasta · 500 g</p>
-            <a class="pantry-card-link" href="perfil.html#alacena">
-              <img src="public/assets/5264d.svg" alt="" />
-              Ver mi alacena
-            </a>
-          </aside>
-
-          <article
-            class="wide-card recipe-item"
-            data-name="Tortilla de parmesano"
-            data-tags="rapida vegetariana"
-            data-pantry="true"
-          >
-            <div class="dish-art tortilla-art">
-              <img class="back back-one" src="public/assets/b8663.svg" alt="" />
-              <img class="back back-two" src="public/assets/4be02.svg" alt="" />
-              <img class="dish" src="public/assets/71ee2.png" alt="Tortilla de parmesano" />
-              <img class="dish-ring" src="public/assets/c6adb.svg" alt="" />
-              <span class="available">✓ Tienes todo</span>
-            </div>
-            <div class="card-copy">
-              <small>POQUITOS INGREDIENTES</small>
-              <h3>Tortilla de parmesano</h3>
-              <p>15 min&nbsp; · &nbsp;Fácil&nbsp; · &nbsp;2 porciones</p>
-              <strong><img src="public/assets/67086.svg" alt="" />4 de 4 ingredientes</strong>
-            </div>
-          </article>
-        </div>
-
-        <div class="recipe-grid">
-          <article
-            class="recipe-card recipe-item"
-            data-name="Crema de tomate asado"
-            data-tags="vegetariana"
-            data-pantry="false"
-          >
-            <div class="dish-art cream-art">
-              <img class="back back-one" src="public/assets/2045f.svg" alt="" />
-              <img class="back back-two" src="public/assets/0d50a.svg" alt="" />
-              <img class="dish" src="public/assets/181ab.png" alt="Crema de tomate asado" />
-              <img class="dish-ring" src="public/assets/f3d79.png" alt="" />
-              <span class="availability">Casi lista</span>
-              <button class="favorite" type="button" aria-label="Guardar Crema de tomate asado">
-                ♡
-              </button>
-            </div>
-            <div class="card-copy">
-              <small>UNA CUCHARADA DE CALMA</small>
-              <h3>Crema de tomate asado</h3>
-              <p>40 min&nbsp; · &nbsp;Fácil&nbsp; · &nbsp;2 porciones</p>
-              <strong><img src="public/assets/ea296.svg" alt="" />5 de 6 ingredientes</strong>
-              <p>Solo te falta albahaca</p>
-            </div>
-          </article>
-
-          <article
-            class="recipe-card recipe-item"
-            data-name="Pancakes de domingo"
-            data-tags="desayuno dulce"
-            data-pantry="false"
-          >
-            <div class="dish-art pancake-art">
-              <img class="back back-one" src="public/assets/b62bf.svg" alt="" />
-              <img class="back back-two" src="public/assets/6411e.svg" alt="" />
-              <img class="dish" src="public/assets/ec779.png" alt="Pancakes de domingo" />
-              <img class="dish-ring" src="public/assets/82a2d.svg" alt="" />
-              <span class="availability">Para el antojo</span>
-            </div>
-            <div class="card-copy">
-              <small>ALGO DULCE</small>
-              <h3>Pancakes de domingo</h3>
-              <p>20 min&nbsp; · &nbsp;Fácil&nbsp; · &nbsp;2 porciones</p>
-              <strong><img src="public/assets/ea296.svg" alt="" />4 de 6 ingredientes</strong>
-              <p>Te faltan harina y azúcar</p>
-            </div>
-          </article>
-
-          <div class="compact-column">
-            <article
-              class="compact-card recipe-item"
-              data-name="Pasta cremosa con setas"
-              data-tags="rapida vegetariana"
-              data-pantry="false"
-            >
-              <div class="compact-art">
-                <img class="back" src="public/assets/a434a.svg" alt="" />
-                <img class="dish" src="public/assets/dc10f.png" alt="Pasta cremosa con setas" />
-                <img class="dish-ring" src="public/assets/3394b.svg" alt="" />
-              </div>
-              <div class="card-copy">
-                <small>CONFORT EN UN PLATO</small>
-                <h3>Pasta cremosa con setas</h3>
-                <p>30 min · Fácil · 2 porciones</p>
-                <strong><img src="public/assets/852c6.svg" alt="" />6 de 7 ingredientes</strong>
-                <p>Solo te faltan las setas</p>
-              </div>
-            </article>
-            <article
-              class="compact-card recipe-item"
-              data-name="Ensalada de burrata"
-              data-tags="rapida vegetariana sin-horno"
-              data-pantry="false"
-            >
-              <div class="compact-art">
-                <img class="back" src="public/assets/37bf2.svg" alt="" />
-                <img class="dish" src="public/assets/e9a4d.png" alt="Ensalada de burrata" />
-                <img class="dish-ring" src="public/assets/3394b.svg" alt="" />
-                <span>Sin horno</span>
-              </div>
-              <div class="card-copy">
-                <small>FRESCA Y SIN PRISA</small>
-                <h3>Ensalada de burrata</h3>
-                <p>10 min · Fácil · 2 porciones</p>
-                <strong><img src="public/assets/852c6.svg" alt="" />3 de 5 ingredientes</strong>
-                <p>Te faltan burrata y albahaca</p>
-              </div>
-            </article>
-            <p class="portion-note">
-              Las cantidades se comparan para 2 porciones. Puedes ajustarlas dentro de cada receta.
-            </p>
-          </div>
-        </div>
+        <p class="portion-note">
+          Las tarjetas comparan cada receta con tu Alacena. Puedes ajustar las porciones dentro de cada receta.
+        </p>
       </section>
     </main>
 
